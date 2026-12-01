@@ -38,7 +38,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-off
 ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
 ::view-transition-old(root){z-index:1}
 ::view-transition-new(root){z-index:2}
-.tt,.tt *,.tt *::before,.tt *::after{transition:background-color .55s ease,color .55s ease,border-color .55s ease,box-shadow .55s ease,fill .55s ease,stroke .55s ease!important}
+.tt,.tt *,.tt *::before,.tt *::after{transition:background-color 1.4s ease,color 1.4s ease,border-color 1.4s ease,box-shadow 1.4s ease,fill 1.4s ease,stroke 1.4s ease!important}
 
 /* hero */
 .hero{position:relative;padding:72px 0 96px;overflow:hidden}
@@ -226,10 +226,10 @@ footer{padding:36px 0 48px;color:var(--muted);font-size:.88rem;text-align:center
     var n=root.getAttribute("data-theme")==="dark"?"light":"dark";
     var rb=this.getBoundingClientRect(),x=rb.left+rb.width/2,y=rb.top+rb.height/2;
     if(matchMedia("(prefers-reduced-motion: reduce)").matches){setTheme(n);return}
-    if(!document.startViewTransition){root.classList.add("tt");setTheme(n);setTimeout(function(){root.classList.remove("tt")},700);return}
-    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+    if(!document.startViewTransition){root.classList.add("tt");setTheme(n);setTimeout(function(){root.classList.remove("tt")},1500);return}
+    var R=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))*1.35;
     var vt=document.startViewTransition(function(){setTheme(n)});
-    vt.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:750,easing:"cubic-bezier(.2,.8,.2,1)",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
+    vt.ready.then(function(){root.animate({clipPath:["circle(0px at "+x+"px "+y+"px)","circle("+R+"px at "+x+"px "+y+"px)"]},{duration:1500,easing:"cubic-bezier(.22,1,.36,1)",fill:"both",pseudoElement:"::view-transition-new(root)"})}).catch(function(){});
   };
   var bar=$("#pg");
   function sc(){var h=root,p=h.scrollTop/((h.scrollHeight-h.clientHeight)||1);bar.style.transform="scaleX("+Math.min(1,p)+")"}
